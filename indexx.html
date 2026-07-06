@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gourmet Bites - The Ultimate Food Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /*
+        ========================================
+        1. GLOBAL STYLES & RESET
+        ========================================
+        */
+        :root {
+            --primary-color: #ff5722; /* Deep Orange - Modern, Energetic */
+            --secondary-color: #4CAF50; /* Green - Freshness, Contrast */
+            --text-dark: #212121;
+            --text-light: #ffffff;
+            --bg-light: #ffffff;
+            --bg-gray: #fdfdfd;
+            --shadow-soft: 0 6px 16px rgba(0, 0, 0, 0.1);
+            --border-radius-lg: 12px;
+            --border-radius-sm: 6px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-gray);
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: color 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border: none;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            box-shadow: 0 4px 8px rgba(255, 87, 34, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: #e64a19;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(255, 87, 34, 0.6);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: var(--text-dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: #43a047;
+            color: var(--text-light);
+            transform: scale(1.05);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        /*
+        ========================================
+        2. HEADER & NAVIGATION
+        ========================================
+        */
+        
+        header {
+            background-color: var(--bg-light);
+            box-shadow: var(--shadow-soft);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+        .nav-links a {
+            padding: 0 20px;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            display: block;
+            margin-top: 5px;
+            right: 0;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+            left: 0;
+            right: auto;
+        }
+
+        .cart-icon {
+            font-size: 1.6rem;
+            cursor: pointer;
+            position: relative;
+            color: var(--primary-color);
+            margin-left: 20px; /* Space from menu toggle */
+        }
+
+        #cart-count {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            border-radius: 50%;
+            padding: 4px 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            line-height: 1;
+        }
+        
+        /*
+        ========================================
+        3. HOME SECTION (HERO)
+        ========================================
+        */
+        
+        #home {
+            background-color: var(--bg-gray);
+            padding-top: 150px; 
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        
+        .hero-text h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            color: #555;
+        }
+
+        .hero-image {
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-soft);
+        }
+        
+        /*
+        ========================================
+        4. MENU & FILTER SECTION
+        ========================================
+        */
+        
+        #menu {
+            background-color: var(--bg-light);
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: var(--bg-gray);
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-box {
+            position: relative;
+            flex-grow: 1;
+            margin-right: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius-sm);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 1.2rem;
+        }
+        
+        .price-filter {
+            display: flex;
+            align-items: center;
+            min-width: 250px;
+        }
+        
+        .price-filter label {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-right: 10px;
+            white-space: nowrap;
+        }
+
+        .price-filter input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius-sm);
+            font-size: 1rem;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+        
+        .price-filter input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        .menu-category h3 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin: 40px 0 30px;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            display: block; 
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+        }
+
+        .product-card.hidden {
+            display: none !important; 
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: var(--border-radius-sm);
+            margin-bottom: 15px;
+            filter: brightness(0.95);
+            transition: filter 0.3s;
+        }
+        
+        .product-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .product-card p {
+            color: #777;
+            margin-bottom: 15px;
+            height: 40px; 
+            overflow: hidden;
+            font-size: 0.95rem;
+        }
+
+        .product-price {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /*
+        ========================================
+        5. ABOUT US SECTION
+        ========================================
+        */
+        #about {
+            background-color: var(--bg-gray);
+        }
+
+        .about-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .about-image {
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-soft);
+        }
+        
+        /*
+        ========================================
+        6. CONTACT US SECTION
+        ========================================
+        */
+        #contact {
+            background-color: var(--bg-light);
+        }
+        
+        .contact-content {
+            display: flex;
+            gap: 40px;
+        }
+
+        .contact-info, .contact-form {
+            flex: 1;
+            padding: 30px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .contact-info {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        .contact-info h3 {
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .contact-info div {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+        
+        .contact-info i {
+            margin-right: 15px;
+            font-size: 1.3rem;
+        }
+
+        .contact-form {
+            background-color: var(--bg-gray);
+        }
+
+        .contact-form h3 {
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius-sm);
+            font-size: 1rem;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+        }
+        
+        /*
+        ========================================
+        7. CART POPUP
+        ========================================
+        */
+        
+        #cart-popup {
+            position: fixed;
+            top: 0;
+            right: -400px; /* Initially hidden */
+            width: 380px;
+            max-width: 100%; /* Important for small screens */
+            height: 100%;
+            background-color: var(--bg-light);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            transition: right 0.4s ease-in-out;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #cart-popup.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-header h3 {
+            margin: 0;
+            color: var(--primary-color);
+        }
+
+        #close-cart {
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #888;
+        }
+
+        #cart-items-list {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+        
+        .cart-item-info {
+            flex: 1;
+            margin-right: 15px;
+        }
+
+        .cart-item-price {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            min-width: 110px; /* To prevent wrapping */
+        }
+        
+        .cart-item-controls button {
+            background: #eee;
+            border: 1px solid #ccc;
+            padding: 5px 8px;
+            cursor: pointer;
+            border-radius: var(--border-radius-sm);
+            font-weight: 700;
+            line-height: 1;
+        }
+        
+        .cart-item-controls span {
+            font-size: 1rem;
+        }
+
+        .remove-item-btn {
+            color: #d9534f;
+            cursor: pointer;
+            margin-left: 10px;
+            font-size: 1.2rem;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 2px solid var(--primary-color);
+            text-align: center;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        #empty-cart-message {
+            text-align: center;
+            color: #999;
+            padding-top: 50px;
+        }
+        
+        /*
+        ========================================
+        8. CHECKOUT PAGE
+        ========================================
+        */
+        
+        #checkout-page {
+            display: none; 
+            padding-top: 150px;
+            padding-bottom: 50px; /* Add padding for footer visibility */
+        }
+
+        .checkout-content {
+            display: flex;
+            gap: 40px;
+        }
+        
+        /* Ensure the summary box doesn't get too small on desktop */
+        .checkout-details {
+            flex: 2;
+            padding: 30px;
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .checkout-summary {
+            flex: 1;
+            padding: 30px;
+            background-color: var(--bg-gray);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-soft);
+            order: 1; /* Default desktop order */
+        }
+
+        .checkout-details h3, .checkout-summary h4 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        /* Forms styling */
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .checkout-details input[type="text"],
+        .checkout-details input[type="tel"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: var(--border-radius-sm);
+        }
+
+        .payment-option {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius-sm);
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .payment-option:hover {
+            background-color: #f5f5f5;
+        }
+
+        .payment-option input[type="radio"] {
+            margin-right: 10px;
+            vertical-align: middle; 
+        }
+
+        .payment-option label {
+            display: inline-block;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .card-details, .upi-details {
+            display: none;
+            padding: 10px 0 0 30px;
+        }
+        
+        .card-details.active, .upi-details.active {
+            display: block;
+        }
+        
+        .card-details input, .upi-details input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: var(--border-radius-sm);
+            margin-bottom: 10px;
+            box-sizing: border-box; 
+        }
+
+        .card-details input:nth-child(1) {
+            width: 100%; /* Card number full width */
+        }
+        .card-details input:nth-child(2),
+        .card-details input:nth-child(3) {
+            width: 48%; /* Expiry and CVV share space on desktop */
+            margin-right: 4%;
+        }
+        .card-details input:nth-child(3) {
+            margin-right: 0;
+        }
+
+
+        .order-summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+            font-size: 1rem;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        /*
+        ========================================
+        9. CONFIRMATION POPUP
+        ========================================
+        */
+        
+        #confirmation-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none; 
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+        }
+        
+        #confirmation-popup.show {
+            display: flex;
+        }
+
+        .popup-content {
+            background: var(--bg-light);
+            padding: 40px; 
+            border-radius: var(--border-radius-lg);
+            text-align: center;
+            max-width: 500px;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        /*
+        ========================================
+        10. FOOTER
+        ========================================
+        */
+        
+        footer {
+            background-color: var(--text-dark);
+            color: #ccc;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        /*
+        ========================================
+        11. MEDIA QUERIES (RESPONSIVENESS FIXES)
+        ========================================
+        */
+        
+        /* General Mobile/Tablet Styles (Max width 992px) */
+        @media (max-width: 992px) {
+            
+            h2 {
+                font-size: 2rem;
+                margin-bottom: 40px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            /* --- Header & Navigation Fixes --- */
+            
+            .nav-content {
+                height: 60px; /* Smaller header */
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px; /* Match new header height */
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-light);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                padding: 10px 0;
+                border-top: 1px solid #eee;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 10px 20px;
+                text-align: left;
+                border-bottom: 1px dashed #eee;
+            }
+            
+            .nav-links a::after {
+                content: none; /* Hide hover line on mobile links */
+            }
+
+            .menu-toggle {
+                display: block;
+                font-size: 1.5rem;
+                cursor: pointer;
+                margin-left: 20px;
+                color: var(--primary-color);
+            }
+            
+            /* --- Hero, About, Contact Flexbox Fixes --- */
+            
+            .hero-content, .about-content, .contact-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem; /* Smaller H1 */
+            }
+            
+            .hero-image, .about-image {
+                max-width: 100%;
+            }
+            
+            /* --- Menu & Filter Fixes --- */
+            
+            .filter-container {
+                flex-direction: column;
+                gap: 20px;
+                padding: 15px;
+            }
+            
+            .search-box {
+                width: 100%;
+                margin-right: 0;
+                order: 1; /* Search first */
+            }
+            
+            .price-filter {
+                width: 100%;
+                min-width: auto;
+                order: 2; /* Price second */
+            }
+            
+            .product-grid {
+                /* Allows products to flow better on smaller screens */
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+                gap: 20px;
+            }
+            
+            .product-card h4 {
+                font-size: 1.2rem;
+            }
+            
+            .product-price {
+                font-size: 1.4rem;
+            }
+            
+            /* --- Checkout Fixes (Crucial) --- */
+            
+            #checkout-page {
+                padding-top: 80px; /* Reduced padding for mobile header */
+            }
+
+            .checkout-content {
+                flex-direction: column;
+            }
+            
+            /* Change order so Summary appears ABOVE the form on mobile */
+            .checkout-summary {
+                order: 0; 
+            }
+            
+            .checkout-details {
+                order: 1;
+            }
+
+            /* FIX: Ensure Card details inputs take full width and stack */
+            .card-details input {
+                margin-top: 10px;
+                width: 100% !important; /* Forces stacking */
+                margin-right: 0 !important;
+            }
+            
+            /* FIX: Ensure UPI input takes full width */
+            .upi-details input {
+                width: 100% !important;
+                margin-top: 10px;
+            }
+            
+            /* FIX: Ensure Delivery Details inputs take full width */
+            .checkout-details input[type="text"],
+            .checkout-details input[type="tel"] {
+                width: 100%; 
+            }
+        }
+        
+        /* Fine Tuning for smaller phones (Max width 600px) */
+        @media (max-width: 600px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .cart-item-info {
+                max-width: calc(100% - 120px);
+            }
+
+            .cart-item-name {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            
+            .cart-item-price {
+                font-size: 0.85rem;
+            }
+            
+            .order-total span {
+                font-size: 1.3rem; /* Slightly smaller total */
+            }
+        }
+
+        /* Ensure the menu toggle is not hidden on larger screens */
+        @media (min-width: 993px) {
+            .menu-toggle {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-content">
+            <a href="#home" class="logo">Gourmet<span>Bites</span></a> 
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#home" onclick="closeNav()">Home</a></li>
+                    <li><a href="#menu" onclick="closeNav()">Menu</a></li>
+                    <li><a href="#about" onclick="closeNav()">About Us</a></li>
+                    <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+                </ul>
+            </nav>
+            <div style="display: flex; align-items: center;">
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span id="cart-count">0</span>
+                </div>
+                <div class="menu-toggle" onclick="toggleNav()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>Craving <span>Delicious</span> Food? Get it Fast!</h1>
+                        <p>Explore our curated selection of gourmet meals. Fresh, flavorful, and delivered right to your door in minutes.</p>
+                        <a href="#menu" class="btn btn-primary btn-lg">Order Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400&q=80" alt="Delicious Food Banner">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu">
+            <div class="container">
+                <h2>🍽️ Our Exclusive Menu</h2>
+                
+                <div class="filter-container">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Search for Pizza, Burger, Pasta..." oninput="applyFilters()">
+                    </div>
+                    <div class="price-filter">
+                        <label for="max-price">Max Price (₹)</label>
+                        <input type="number" id="max-price" placeholder="500" value="" oninput="applyFilters()">
+                    </div>
+                </div>
+                <div class="menu-category">
+                    <h3>Burgers & Sandwiches (15 Items)</h3>
+                    <div class="product-grid" id="burger-menu">
+                        <div class="product-card" data-id="1" data-name="Classic Beef Burger" data-price="1080">
+                            <img src="https://images.unsplash.com/photo-1568901346537-2907994625b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&h=200&q=80" alt="Classic Beef Burger">
+                            <h4>Classic Beef Burger</h4>
+                            <p>Juicy beef patty, cheddar, lettuce, tomato, and secret sauce.</p>
+                            <span class="product-price">₹1080</span>
+                            <button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button>
+                        </div>
+                        <div class="product-card" data-id="2" data-name="Spicy Chicken Fillet" data-price="870">
+                            <img src="https://images.unsplash.com/photo-1586190848861-99aa8a171e90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&h=200&q=80" alt="Spicy Chicken Fillet">
+                            <h4>Spicy Chicken Fillet</h4>
+                            <p>Crispy chicken breast with ghost pepper mayo and coleslaw.</p>
+                            <span class="product-price">₹870</span>
+                            <button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button>
+                        </div>
+                        <div class="product-card" data-id="3" data-name="Mushroom Swiss Burger" data-price="1120">
+                            <img src="https://images.unsplash.com/photo-1594212739347-195655a1532f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&h=200&q=80" alt="Mushroom Swiss Burger">
+                            <h4>Mushroom Swiss Burger</h4>
+                            <p>Sautéed mushrooms, melted Swiss cheese, and truffle oil.</p>
+                            <span class="product-price">₹1120</span>
+                            <button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button>
+                        </div>
+                        <div class="product-card" data-id="4" data-name="Paneer Tikka Sandwich" data-price="750">
+                            <img src="https://images.unsplash.com/photo-1628178972166-51f15807185c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&h=200&q=80" alt="Paneer Tikka Sandwich">
+                            <h4>Paneer Tikka Sandwich</h4>
+                            <p>Marinated paneer, mint chutney, and crisp veggies.</p>
+                            <span class="product-price">₹750</span>
+                            <button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button>
+                        </div>
+                        <div class="product-card" data-id="5" data-name="BBQ Pulled Pork Burger" data-price="1245">
+                            <img src="https://images.unsplash.com/photo-1596700874052-19e481b7e289?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&h=200&q=80" alt="BBQ Pulled Pork Burger">
+                            <h4>BBQ Pulled Pork Burger</h4>
+                            <p>Slow-cooked pulled pork with smoky BBQ sauce.</p>
+                            <span class="product-price">₹1245</span>
+                            <button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button>
+                        </div>
+                        <div class="product-card" data-id="6" data-name="Zesty Aloo Tikki Burger" data-price="540"><img src="https://picsum.photos/300/200?random=1" alt=""><h4>Zesty Aloo Tikki Burger</h4><p>Crispy potato patty with tangy sauces.</p><span class="product-price">₹540</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="7" data-name="Grilled Chicken Club" data-price="950"><img src="https://picsum.photos/300/200?random=2" alt=""><h4>Grilled Chicken Club</h4><p>Layered sandwich with grilled chicken and egg.</p><span class="product-price">₹950</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="8" data-name="Tandoori Paneer Burger" data-price="830"><img src="https://picsum.photos/300/200?random=3" alt=""><h4>Tandoori Paneer Burger</h4><p>Paneer marinated in tandoori spices.</p><span class="product-price">₹830</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="9" data-name="Cheeseburger Delight" data-price="995"><img src="https://picsum.photos/300/200?random=4" alt=""><h4>Cheeseburger Delight</h4><p>Double cheese and classic fixings.</p><span class="product-price">₹995</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="10" data-name="Vegetable Grill Sandwich" data-price="620"><img src="https://picsum.photos/300/200?random=5" alt=""><h4>Vegetable Grill Sandwich</h4><p>Assorted veggies grilled to perfection.</p><span class="product-price">₹620</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="11" data-name="Fish Fillet Burger" data-price="910"><img src="https://picsum.photos/300/200?random=6" alt=""><h4>Fish Fillet Burger</h4><p>Crispy fish fillet with tartar sauce.</p><span class="product-price">₹910</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="12" data-name="Bacon King Burger" data-price="1290"><img src="https://picsum.photos/300/200?random=7" alt=""><h4>Bacon King Burger</h4><p>Extra bacon, extra patty, extra cheese.</p><span class="product-price">₹1290</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="13" data-name="Mediterranean Veggie" data-price="710"><img src="https://picsum.photos/300/200?random=8" alt=""><h4>Mediterranean Veggie</h4><p>Hummus, olives, feta, and fresh greens.</p><span class="product-price">₹710</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="14" data-name="Double Patty Challenge" data-price="1410"><img src="https://picsum.photos/300/200?random=9" alt=""><h4>Double Patty Challenge</h4><p>The ultimate big burger experience.</p><span class="product-price">₹1410</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="15" data-name="Mini Slider Pack" data-price="995"><img src="https://picsum.photos/300/200?random=10" alt=""><h4>Mini Slider Pack (3 Pcs)</h4><p>Three mini burgers of your choice.</p><span class="product-price">₹995</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                    </div>
+                </div>
+
+                <div class="menu-category">
+                    <h3>Pizzas & Pastas (10 Items)</h3>
+                    <div class="product-grid" id="pizza-menu">
+                        <div class="product-card" data-id="16" data-name="Margherita Pizza (12'')" data-price="1160"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&h=200&q=80" alt=""><h4>Margherita Pizza (12'')</h4><p>Classic tomato, basil, and fresh mozzarella.</p><span class="product-price">₹1160</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="17" data-name="Chicken Tikka Pizza" data-price="1450"><img src="https://images.unsplash.com/photo-1544982502-3f140608518e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&h=200&q=80" alt=""><h4>Chicken Tikka Pizza</h4><p>Tandoori chicken, onions, and bell peppers.</p><span class="product-price">₹1450</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="18" data-name="Penne Arrabiata" data-price="910"><img src="https://images.unsplash.com/photo-1551897288-fa0f41d99d3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&h=200&q=80" alt=""><h4>Penne Arrabiata</h4><p>Spicy tomato sauce with chili flakes.</p><span class="product-price">₹910</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="19" data-name="Alfredo Fettuccine" data-price="1080"><img src="https://images.unsplash.com/photo-1579685973302-3932e67f70b4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&h=200&q=80" alt=""><h4>Alfredo Fettuccine</h4><p>Creamy Parmesan sauce and mushrooms.</p><span class="product-price">₹1080</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="20" data-name="Veggie Supreme Pizza" data-price="1245"><img src="https://images.unsplash.com/photo-1594301548074-511451f4961d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&h=200&q=80" alt=""><h4>Veggie Supreme Pizza</h4><p>Olives, corn, capsicum, and paneer.</p><span class="product-price">₹1245</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="21" data-name="Spaghetti Bolognese" data-price="1120"><img src="https://picsum.photos/300/200?random=11" alt=""><h4>Spaghetti Bolognese</h4><p>Rich meaty tomato sauce.</p><span class="product-price">₹1120</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="22" data-name="Pepperoni Feast Pizza" data-price="1570"><img src="https://picsum.photos/300/200?random=12" alt=""><h4>Pepperoni Feast Pizza</h4><p>Loaded with Italian pepperoni slices.</p><span class="product-price">₹1570</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="23" data-name="Mac and Cheese" data-price="790"><img src="https://picsum.photos/300/200?random=13" alt=""><h4>Creamy Mac and Cheese</h4><p>Three-cheese baked pasta.</p><span class="product-price">₹790</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="24" data-name="Truffle Mushroom Pasta" data-price="1240"><img src="https://picsum.photos/300/200?random=14" alt=""><h4>Truffle Mushroom Pasta</h4><p>Gourmet pasta with truffle oil and mushrooms.</p><span class="product-price">₹1240</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="25" data-name="Thin Crust Garden Pizza" data-price="1080"><img src="https://picsum.photos/300/200?random=15" alt=""><h4>Thin Crust Garden Pizza</h4><p>Light and healthy, topped with fresh greens.</p><span class="product-price">₹1080</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                    </div>
+                </div>
+
+                <div class="menu-category">
+                    <h3>Sides & Combos (15 Items)</h3>
+                    <div class="product-grid" id="sides-menu">
+                        <div class="product-card" data-id="26" data-name="Large French Fries" data-price="375"><img src="https://images.unsplash.com/photo-1541539267150-1364d9b3d091?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&h=200&q=80" alt=""><h4>Large French Fries</h4><p>Perfectly golden and crispy.</p><span class="product-price">₹375</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="27" data-name="Spicy Chicken Wings" data-price="750"><img src="https://images.unsplash.com/photo-1567623940173-10ac7f3d6113?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&h=200&q=80" alt=""><h4>Spicy Chicken Wings (6 Pcs)</h4><p>Tossed in hot peri-peri sauce.</p><span class="product-price">₹750</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="28" data-name="Onion Rings" data-price="460"><img src="https://images.unsplash.com/photo-1627916531998-294b6389f417?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&h=200&q=80" alt=""><h4>Crispy Onion Rings</h4><p>Served with ranch dipping sauce.</p><span class="product-price">₹460</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="29" data-name="Family Meal Combo" data-price="3735"><img src="https://images.unsplash.com/photo-1616428782012-e84000185960?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&h=200&q=80" alt=""><h4>Family Meal Combo</h4><p>2 Burgers, 2 Sides, 4 Drinks, 1 Dessert.</p><span class="product-price">₹3735</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="30" data-name="Cheesy Garlic Bread" data-price="500"><img src="https://images.unsplash.com/photo-1596773340578-f7b24329a287?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&h=200&q=80" alt=""><h4>Cheesy Garlic Bread</h4><p>Baked with herbs and mozzarella.</p><span class="product-price">₹500</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="31" data-name="Chicken Popcorn" data-price="620"><img src="https://picsum.photos/300/200?random=16" alt=""><h4>Chicken Popcorn</h4><p>Bite-sized crispy chicken.</p><span class="product-price">₹620</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="32" data-name="Loaded Potato Wedges" data-price="580"><img src="https://picsum.photos/300/200?random=17" alt=""><h4>Loaded Potato Wedges</h4><p>Topped with sour cream and chives.</p><span class="product-price">₹580</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="33" data-name="Dinner for Two" data-price="2490"><img src="https://picsum.photos/300/200?random=18" alt=""><h4>Dinner for Two Combo</h4><p>2 Mains and 1 dessert.</p><span class="product-price">₹2490</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="34" data-name="Coleslaw Salad" data-price="290"><img src="https://picsum.photos/300/200?random=19" alt=""><h4>Fresh Coleslaw Salad</h4><p>Crunchy cabbage and carrots.</p><span class="product-price">₹290</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="35" data-name="Jalapeño Poppers" data-price="660"><img src="https://picsum.photos/300/200?random=20" alt=""><h4>Cheesy Jalapeño Poppers</h4><p>Spicy and creamy cheese filling.</p><span class="product-price">₹660</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="36" data-name="Veggie Spring Rolls" data-price="540"><img src="https://picsum.photos/300/200?random=21" alt=""><h4>Veggie Spring Rolls (4 Pcs)</h4><p>Crispy fried vegetable rolls.</p><span class="product-price">₹540</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="37" data-name="Kids Happy Meal" data-price="665"><img src="https://picsum.photos/300/200?random=22" alt=""><h4>Kids Happy Meal</h4><p>Mini burger, small fries, and toy.</p><span class="product-price">₹665</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="38" data-name="Cheese Dipping Sauce" data-price="125"><img src="https://picsum.photos/300/200?random=23" alt=""><h4>Cheese Dipping Sauce</h4><p>Extra portion of melted cheese sauce.</p><span class="product-price">₹125</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="39" data-name="Chicken Strips" data-price="710"><img src="https://picsum.photos/300/200?random=24" alt=""><h4>Crispy Chicken Strips (4 Pcs)</h4><p>Tender chicken strips with dipping sauce.</p><span class="product-price">₹710</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="40" data-name="Dessert Combo Pack" data-price="870"><img src="https://picsum.photos/300/200?random=25" alt=""><h4>Dessert Combo Pack</h4><p>Brownie and ice cream scoop.</p><span class="product-price">₹870</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                    </div>
+                </div>
+
+                <div class="menu-category">
+                    <h3>Desserts & Beverages (10 Items)</h3>
+                    <div class="product-grid" id="dessert-menu">
+                        <div class="product-card" data-id="41" data-name="Chocolate Brownie" data-price="415"><img src="https://images.unsplash.com/photo-1596701831862-525969569722?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&h=200&q=80" alt=""><h4>Warm Chocolate Brownie</h4><p>Rich and gooey, served warm.</p><span class="product-price">₹415</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="42" data-name="Vanilla Milkshake" data-price="375"><img src="https://images.unsplash.com/photo-1572490122744-ab32f2231eb9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&h=200&q=80" alt=""><h4>Classic Vanilla Milkshake</h4><p>Thick and creamy, topped with whipped cream.</p><span class="product-price">₹375</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="43" data-name="Ras Malai" data-price="495"><img src="https://images.unsplash.com/photo-1542282710-ab399066661c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&h=200&q=80" alt=""><h4>Homemade Ras Malai (2 Pcs)</h4><p>Indian dessert with cottage cheese in milk syrup.</p><span class="product-price">₹495</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="44" data-name="Fresh Lime Soda" data-price="250"><img src="https://images.unsplash.com/photo-1510626359196-880c1ef3f436?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&h=200&q=80" alt=""><h4>Fresh Lime Soda</h4><p>Sweet or salty, refreshing drink.</p><span class="product-price">₹250</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="45" data-name="Gulab Jamun" data-price="410"><img src="https://images.unsplash.com/photo-1627932624443-4b68e82d61d1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&h=200&q=80" alt=""><h4>Gulab Jamun (3 Pcs)</h4><p>Soft dumplings soaked in rose syrup.</p><span class="product-price">₹410</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="46" data-name="Cold Coffee" data-price="330"><img src="https://picsum.photos/300/200?random=26" alt=""><h4>Iced Cold Coffee</h4><p>Blended coffee with ice cream.</p><span class="product-price">₹330</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="47" data-name="Chocolate Fudge Cake" data-price="540"><img src="https://picsum.photos/300/200?random=27" alt=""><h4>Chocolate Fudge Cake</h4><p>A slice of dense chocolate cake.</p><span class="product-price">₹540</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="48" data-name="Strawberry Smoothie" data-price="460"><img src="https://picsum.photos/300/200?random=28" alt=""><h4>Strawberry Smoothie</h4><p>Fresh strawberries blended with yogurt.</p><span class="product-price">₹460</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="49" data-name="Canned Soda" data-price="165"><img src="https://picsum.photos/300/200?random=29" alt=""><h4>Assorted Canned Soda</h4><p>Coke, Pepsi, Sprite (Specify).</p><span class="product-price">₹165</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                        <div class="product-card" data-id="50" data-name="Tender Coconut Water" data-price="290"><img src="https://picsum.photos/300/200?random=30" alt=""><h4>Tender Coconut Water</h4><p>Natural and refreshing hydration.</p><span class="product-price">₹290</span><button class="btn btn-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i> Add</button></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <h2>🌟 Our Passion</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Quality Food, Delivered with Love.</h3>
+                        <p>GourmetBites was born out of a simple idea: that good food should be accessible to everyone, everywhere. We've dedicated ourselves to sourcing the **freshest local ingredients** and collaborating with talented chefs to bring you meals that are not just convenient, but truly exceptional.</p>
+                        <p>Our commitment goes beyond the kitchen. We use **eco-friendly packaging** and a reliable delivery network to ensure your food arrives hot, fresh, and exactly when you expect it. Experience the future of food ordering with us!</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1579684992451-b844510b6413?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&h=350&q=80" alt="Chef preparing food">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2>💬 Talk to Us</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Connect Directly</h3>
+                        <div><i class="fas fa-map-marker-alt"></i> 45 Foodie Lane, Gourmet City, 10001</div>
+                        <div><i class="fas fa-phone"></i> +91 98765 43210 (24/7 Support)</div>
+                        <div><i class="fas fa-envelope"></i> help@gourmetbites.in</div>
+                        <div><i class="fas fa-clock"></i> Delivery Hours: 10:00 AM - 1:00 AM</div>
+                    </div>
+                    <div class="contact-form">
+                        <h3>Send a Quick Query</h3>
+                        <form onsubmit="event.preventDefault(); alert('धन्यवाद! आपका संदेश भेज दिया गया है। हम जल्द ही आपसे संपर्क करेंगे।'); this.reset();">
+                            <input type="text" placeholder="Your Name" required>
+                            <input type="email" placeholder="Your Email" required>
+                            <textarea rows="4" placeholder="Your Message / Feedback" required></textarea>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="checkout-page" class="container">
+            <h2>💰 Secure Checkout</h2>
+            <div class="checkout-content">
+                
+                <div class="checkout-summary">
+                    <h4>Order Summary</h4>
+                    <div id="checkout-summary-list">
+                        </div>
+                    <div class="order-total">
+                        <span>Grand Total:</span>
+                        <span id="checkout-grand-total">₹0</span>
+                    </div>
+                </div>
+
+                <div class="checkout-details">
+                    <h3>1. Delivery Details</h3>
+                    <form id="checkout-form" onsubmit="event.preventDefault(); placeOrder();">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mobile">Mobile Number</label>
+                            <input type="tel" id="mobile" pattern="[0-9]{10}" placeholder="10 Digit Mobile Number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Delivery Address</label>
+                            <input type="text" id="address" placeholder="Flat No, Street, Landmark, Pincode" required>
+                        </div>
+
+                        <h3 style="margin-top: 30px;">2. Payment Method</h3>
+                        <div class="payment-options">
+                            
+                            <div class="payment-option" onclick="selectPayment('card')">
+                                <input type="radio" name="payment-method" value="Card" id="pay-card" required>
+                                <label for="pay-card"><i class="fas fa-credit-card"></i> Credit/Debit Card</label>
+                                <div class="card-details" id="card-details">
+                                    <input type="text" placeholder="Card Number (16 Digits)" pattern="[0-9]{16}" required data-payment-input="card">
+                                    <input type="text" placeholder="Expiry (MM/YY)" pattern="(0[1-9]|1[0-2])\/\d{2}" required data-payment-input="card">
+                                    <input type="text" placeholder="CVV (3 Digits)" pattern="[0-9]{3}" required data-payment-input="card">
+                                </div>
+                            </div>
+
+                            <div class="payment-option" onclick="selectPayment('upi')">
+                                <input type="radio" name="payment-method" value="UPI" id="pay-upi">
+                                <label for="pay-upi"><i class="fas fa-qrcode"></i> UPI Payment (Google Pay, PhonePe)</label>
+                                <div class="upi-details" id="upi-details">
+                                    <input type="text" placeholder="Enter UPI ID (e.g., user@bank)" required data-payment-input="upi">
+                                </div>
+                            </div>
+                            
+                            <div class="payment-option" onclick="selectPayment('cod')">
+                                <input type="radio" name="payment-method" value="COD" id="pay-cod">
+                                <label for="pay-cod"><i class="fas fa-hand-holding-dollar"></i> Cash on Delivery (COD)</label>
+                            </div>
+                        </div>
+                        <button type="submit" id="place-order-btn" class="btn btn-primary btn-lg"><i class="fas fa-check-circle"></i> Place Order</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <div id="cart-popup">
+        <div class="cart-header">
+            <h3>Your Order</h3>
+            <i class="fas fa-times" id="close-cart" onclick="toggleCart()"></i>
+        </div>
+        <div id="cart-items-list">
+            <p id="empty-cart-message">Your cart is empty. Let's find some delicious food!</p>
+            </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal:</span>
+                <span id="cart-subtotal">₹0</span>
+            </div>
+            <button class="btn btn-primary" id="checkout-btn" onclick="goToCheckout()" disabled>Proceed to Checkout</button>
+        </div>
+    </div>
+    
+    <div id="confirmation-popup">
+        <div class="popup-content">
+            <i class="fas fa-check-circle"></i>
+            <h3>Order Placed Successfully!</h3>
+            <p>Your order is confirmed and is being prepared. You will receive it in 30 minutes. Thank you!</p>
+            <button class="btn btn-primary" onclick="hideConfirmationPopup()">Continue Shopping</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 GourmetBites. All rights reserved. | Modern E-Commerce Frontend Demo</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /*
+        ========================================
+        JAVASCRIPT FUNCTIONALITY 
+        ========================================
+        */
+        
+        let cart = []; 
+        const CURRENCY_SYMBOL = '₹';
+        
+        // --- Navigation Functions (Mobile Menu) ---
+        
+        function toggleNav() {
+            const navLinks = document.getElementById('nav-links');
+            navLinks.classList.toggle('active');
+        }
+        
+        function closeNav() {
+            const navLinks = document.getElementById('nav-links');
+            navLinks.classList.remove('active');
+        }
+
+        // --- Core Navigation Function ---
+        function navigateToSection(sectionId) {
+            const allSections = document.querySelectorAll('main > section');
+            const targetSection = document.getElementById(sectionId);
+
+            document.getElementById('confirmation-popup').classList.remove('show');
+
+            allSections.forEach(section => {
+                section.style.display = 'none';
+            });
+
+            if (targetSection) {
+                targetSection.style.display = 'block';
+            }
+            
+            closeNav();
+            toggleCart(false);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // --- Initialization and Event Listeners ---
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.nav-links a, .hero-text a.btn').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const sectionId = e.target.getAttribute('href').substring(1); 
+                    navigateToSection(sectionId);
+                });
+            });
+
+            document.querySelector('.logo').addEventListener('click', (e) => {
+                e.preventDefault();
+                navigateToSection('home');
+            });
+            
+            navigateToSection('home');
+            
+            selectPayment('cod'); 
+            
+            const menuSection = document.getElementById('menu');
+            menuSection.addEventListener('click', (e) => {
+                const btn = e.target.closest('.add-to-cart-btn');
+                if (btn) {
+                    const card = btn.closest('.product-card');
+                    const id = parseInt(card.dataset.id);
+                    const name = card.dataset.name;
+                    const price = card.dataset.price; 
+                    addToCart(id, name, price);
+                }
+            });
+            
+            updateCartDisplay();
+        });
+
+
+        // --- Cart Utility Functions ---
+
+        function updateCartDisplay() {
+            const cartList = document.getElementById('cart-items-list');
+            const subtotalElement = document.getElementById('cart-subtotal');
+            const cartCountElement = document.getElementById('cart-count');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const emptyMessage = document.getElementById('empty-cart-message');
+            
+            cartList.innerHTML = ''; 
+
+            let total = 0;
+            let totalItems = 0;
+            
+            if (cart.length === 0) {
+                emptyMessage.style.display = 'block';
+                cartList.appendChild(emptyMessage);
+                checkoutBtn.disabled = true;
+            } else {
+                emptyMessage.style.display = 'none';
+                
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    totalItems += item.quantity;
+
+                    const itemElement = document.createElement('div');
+                    itemElement.classList.add('cart-item');
+                    itemElement.innerHTML = `
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">${CURRENCY_SYMBOL}${item.price} x ${item.quantity} = ${CURRENCY_SYMBOL}${itemTotal}</div>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button onclick="changeQuantity(${item.id}, -1)">-</button>
+                            <span class="cart-item-quantity" style="margin: 0 10px; font-weight: 600;">${item.quantity}</span>
+                            <button onclick="changeQuantity(${item.id}, 1)">+</button>
+                            <i class="fas fa-trash remove-item-btn" onclick="removeItem(${item.id})"></i>
+                        </div>
+                    `;
+                    cartList.appendChild(itemElement);
+                });
+                
+                checkoutBtn.disabled = false;
+            }
+
+            subtotalElement.textContent = `${CURRENCY_SYMBOL}${total}`;
+            cartCountElement.textContent = totalItems;
+        }
+
+        function addToCart(productId, name, price) {
+            const existingItem = cart.find(item => item.id === productId);
+            
+            const numericPrice = parseInt(price); 
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id: productId, name, price: numericPrice, quantity: 1 }); 
+            }
+
+            updateCartDisplay();
+            toggleCart(true); 
+        }
+
+        function changeQuantity(productId, change) {
+            const item = cart.find(i => i.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeItem(productId);
+                } else {
+                    updateCartDisplay();
+                }
+            }
+        }
+
+        function removeItem(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartDisplay();
+        }
+        
+        function toggleCart(open = false) {
+            const cartPopup = document.getElementById('cart-popup');
+            if (open) {
+                cartPopup.classList.add('open');
+            } else {
+                cartPopup.classList.toggle('open');
+            }
+        }
+        
+        // --- Checkout & Payment Functions ---
+        
+        function goToCheckout() {
+            if (cart.length === 0) return;
+
+            navigateToSection('checkout-page');
+            
+            document.getElementById('cart-popup').classList.remove('open');
+            
+            updateCheckoutSummary();
+        }
+        
+        function updateCheckoutSummary() {
+            const summaryList = document.getElementById('checkout-summary-list');
+            const grandTotalElement = document.getElementById('checkout-grand-total');
+            summaryList.innerHTML = '';
+
+            let subTotal = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subTotal += itemTotal;
+                
+                const summaryItem = document.createElement('div');
+                summaryItem.classList.add('order-summary-item');
+                summaryItem.innerHTML = `
+                    <span style="color: #555;">${item.name} x ${item.quantity}</span>
+                    <span style="font-weight: 600;">${CURRENCY_SYMBOL}${itemTotal}</span>
+                `;
+                summaryList.appendChild(summaryItem);
+            });
+            
+            const deliveryFee = 50; 
+            const taxRate = 0.05; 
+            const tax = Math.round(subTotal * taxRate); 
+            const grandTotal = subTotal + deliveryFee + tax;
+
+            // Display fees
+            const subtotalElement = document.createElement('div');
+            subtotalElement.classList.add('order-summary-item');
+            subtotalElement.innerHTML = `
+                <span style="color: #777;">Subtotal:</span>
+                <span>${CURRENCY_SYMBOL}${subTotal}</span>
+            `;
+            summaryList.appendChild(subtotalElement);
+
+            const taxElement = document.createElement('div');
+            taxElement.classList.add('order-summary-item');
+            taxElement.innerHTML = `
+                <span style="color: #777;">Tax (${taxRate * 100}%):</span>
+                <span>${CURRENCY_SYMBOL}${tax}</span>
+            `;
+            summaryList.appendChild(taxElement);
+            
+            const deliveryElement = document.createElement('div');
+            deliveryElement.classList.add('order-summary-item');
+            deliveryElement.innerHTML = `
+                <span style="color: #777;">Delivery Fee:</span>
+                <span>${CURRENCY_SYMBOL}${deliveryFee}</span>
+            `;
+            summaryList.appendChild(deliveryElement);
+
+            grandTotalElement.textContent = `${CURRENCY_SYMBOL}${grandTotal}`;
+        }
+
+        function selectPayment(method) {
+            // Hide all detail fields
+            document.querySelectorAll('.card-details, .upi-details').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Remove required attribute from all payment detail inputs
+            document.querySelectorAll('[data-payment-input]').forEach(input => {
+                input.removeAttribute('required');
+            });
+
+            const radioId = `pay-${method}`;
+            const selectedRadio = document.getElementById(radioId);
+            if (selectedRadio) {
+                selectedRadio.checked = true;
+            }
+
+            // Show selected detail fields and set required attribute
+            if (method === 'card') {
+                document.getElementById('card-details').classList.add('active');
+                document.querySelectorAll('#card-details input').forEach(input => {
+                    input.setAttribute('required', 'required');
+                });
+            } else if (method === 'upi') {
+                document.getElementById('upi-details').classList.add('active');
+                document.querySelectorAll('#upi-details input').forEach(input => {
+                    input.setAttribute('required', 'required');
+                });
+            }
+        }
+        
+        function placeOrder() {
+            const confirmationPopup = document.getElementById('confirmation-popup');
+            const checkoutForm = document.getElementById('checkout-form');
+            
+            if (!checkoutForm.checkValidity()) {
+                checkoutForm.reportValidity();
+                return;
+            }
+            
+            // Simulate order placement
+            checkoutForm.reset();
+            cart = []; 
+            updateCartDisplay(); 
+            selectPayment('cod'); 
+            
+            // Hide checkout page and show home (for clean state)
+            document.getElementById('checkout-page').style.display = 'none';
+            document.getElementById('home').style.display = 'block';
+
+            // Show confirmation modal
+            confirmationPopup.classList.add('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function hideConfirmationPopup() {
+            const confirmationPopup = document.getElementById('confirmation-popup');
+            confirmationPopup.classList.remove('show');
+            navigateToSection('home');
+        }
+        
+        // --- Filtering Logic (Search & Price) ---
+
+        function applyFilters() {
+            const searchInput = document.getElementById('search-input').value.toLowerCase().trim();
+            const maxPriceInput = document.getElementById('max-price').value.trim();
+            const maxPrice = maxPriceInput === '' ? Infinity : parseInt(maxPriceInput);
+
+            const allProducts = document.querySelectorAll('.product-card');
+
+            allProducts.forEach(card => {
+                const name = card.dataset.name.toLowerCase();
+                const price = parseInt(card.dataset.price);
+
+                const matchesSearch = searchInput === '' || name.includes(searchInput);
+                const matchesPrice = price <= maxPrice;
+
+                if (matchesSearch && matchesPrice) {
+                    card.style.display = 'block';
+                    card.classList.remove('hidden');
+                } else {
+                    card.style.display = 'none';
+                    card.classList.add('hidden');
+                }
+            });
+            
+            document.querySelectorAll('.menu-category').forEach(category => {
+                const visibleProducts = category.querySelectorAll('.product-card:not(.hidden)').length;
+                if (visibleProducts === 0) {
+                    category.style.display = 'none';
+                } else {
+                    category.style.display = 'block';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
